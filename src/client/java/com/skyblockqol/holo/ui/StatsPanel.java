@@ -3,6 +3,7 @@ package com.skyblockqol.holo.ui;
 import com.skyblockqol.SkillTracker;
 import com.skyblockqol.SkyblockQolClient;
 import com.skyblockqol.Util;
+import com.skyblockqol.holo.HoloLang;
 import com.skyblockqol.holo.HoloStyle;
 import java.util.Locale;
 
@@ -13,7 +14,7 @@ import java.util.Locale;
  */
 public final class StatsPanel extends HoloPanel {
     public StatsPanel() {
-        super("SKILL STATS", 146, 118);
+        super(HoloLang.t("panel.stats"), 146, 118);
         setFollowPlayer(false);
         setFollowDistance(2.8F);
 
@@ -21,14 +22,14 @@ public final class StatsPanel extends HoloPanel {
 
         add(new HoloButton(61, -50, 16, 12, "X", () -> SkyblockQolClient.HOLO.toggleStats()));
 
-        add(new HoloLabel(0, -33, 130, 10, () -> skillLine(tracker), HoloStyle.ACCENT));
-        add(new HoloLabel(0, -20, 130, 10, () -> xpLine(tracker), HoloStyle.LABEL));
+        add(new HoloLabel(0, -33, 130, 10, () -> skillLine(tracker), () -> HoloStyle.ACCENT));
+        add(new HoloLabel(0, -20, 130, 10, () -> xpLine(tracker), () -> HoloStyle.LABEL));
         add(new HoloProgressBar(0, -7, 126, 7, () -> progress(tracker)));
-        add(new HoloLabel(0, 6, 130, 10, () -> rateLine(tracker), HoloStyle.LABEL));
-        add(new HoloLabel(0, 19, 130, 10, () -> etaLine(tracker), HoloStyle.LABEL));
-        add(new HoloLabel(0, 32, 130, 10, () -> wheatLine(tracker), HoloStyle.LABEL));
+        add(new HoloLabel(0, 6, 130, 10, () -> rateLine(tracker), () -> HoloStyle.LABEL));
+        add(new HoloLabel(0, 19, 130, 10, () -> etaLine(tracker), () -> HoloStyle.LABEL));
+        add(new HoloLabel(0, 32, 130, 10, () -> wheatLine(tracker), () -> HoloStyle.LABEL));
 
-        add(new HoloToggle(0, 47, 116, 13, "HUD PANEL",
+        add(new HoloToggle(0, 47, 116, 13, HoloLang.t("btn.hud_panel"),
             () -> SkyblockQolClient.HUD_ENABLED,
             enabled -> SkyblockQolClient.HUD_ENABLED = enabled));
     }

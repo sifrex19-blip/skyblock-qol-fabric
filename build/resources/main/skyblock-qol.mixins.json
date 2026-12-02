@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "com.skyblockqol.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "client": ["HudMixin", "ChatMixin"],
-  "injectors": { "defaultRequire": 1 }
-}

@@ -1,5 +1,6 @@
 package com.skyblockqol;
 
+import com.skyblockqol.holo.HoloLang;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -66,6 +67,7 @@ public class SkillTracker {
             // Level-up inference: XP went backwards inside the level.
             if (sk.maxXp > 0 && Math.abs(newMax - sk.maxXp) < 1e-6 && newXp + 1e-6 < sk.xp && sk.xp > 0) {
                 sk.level += 1;
+                levelUp(sk);
             } else if (sk.level == 0 && sk.xp == 0 && newXp > 0) {
                 // first sample: we don't know the absolute level; treat as 1-based container
                 sk.level = 1;
@@ -96,7 +98,10 @@ public class SkillTracker {
         LevelParser.LevelUp up = LevelParser.parse(raw);
         if (up != null) {
             Skill sk = find(up.skill());
-            if (sk != null) sk.level = up.to();
+            if (sk != null) {
+                sk.level = up.to();
+                levelUp(sk);
+            }
         }
         String s = Util.stripCodes(raw);
         String lower = s.toLowerCase();
@@ -114,6 +119,12 @@ public class SkillTracker {
                 if (n != null) addWheat(n);
             }
         }
+    }
+
+    /** Milestone toast; the toast manager dedupes double reports of one level. */
+    private static void levelUp(Skill sk) {
+        SkyblockQolClient.HOLO.toasts().push(
+            HoloLang.t("toast.levelup"), sk.name + "  " + sk.level);
     }
 
     private void addWheat(double n) {

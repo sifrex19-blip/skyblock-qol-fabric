@@ -13,6 +13,9 @@
   "entrypoints": {
     "client": [
       "com.skyblockqol.SkyblockQolClient"
+    ],
+    "modmenu": [
+      "com.skyblockqol.config.ModMenuImpl"
     ]
   },
   "depends": {

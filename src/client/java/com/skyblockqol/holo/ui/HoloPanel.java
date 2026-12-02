@@ -106,6 +106,15 @@ public class HoloPanel {
 
     /** Anchors the panel {@code distance} blocks ahead of the player, facing them. */
     public void placeInFrontOf(LocalPlayer player, float distance) {
+        placeInFrontOf(player, distance, 0.0F, 0.0F);
+    }
+
+    /**
+     * As {@link #placeInFrontOf(LocalPlayer, float)} but shifted along the
+     * player's right hand ({@code lateral}) and world up ({@code lift}) so
+     * several panels can float side by side without stacking.
+     */
+    public void placeInFrontOf(LocalPlayer player, float distance, float lateral, float lift) {
         Vec3 look = player.getViewVector(1.0F);
         double dx = look.x;
         double dz = look.z;
@@ -118,7 +127,11 @@ public class HoloPanel {
             dz /= len;
         }
         Vec3 eye = player.getEyePosition();
-        setPos(eye.x + dx * distance, eye.y - 0.35, eye.z + dz * distance);
+        double rx = -dz;
+        double rz = dx;
+        setPos(eye.x + dx * distance + rx * lateral,
+            eye.y - 0.35 + lift,
+            eye.z + dz * distance + rz * lateral);
         // A panel standing in front of the player faces back along their look vector.
         setYaw(player.getYRot() + 180.0F);
     }
@@ -191,6 +204,11 @@ public class HoloPanel {
 
     public List<HoloComponent> components() {
         return Collections.unmodifiableList(components);
+    }
+
+    /** Drops every component; dynamic panels rebuild their rows in {@link #tick(long)}. */
+    protected void clearComponents() {
+        components.clear();
     }
 
     /** Topmost component under the given panel-space point, or {@code null}. */
